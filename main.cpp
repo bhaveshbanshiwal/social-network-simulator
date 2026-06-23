@@ -14,3 +14,15 @@ string toLower(string s) {
     for(char c : s) res += tolower(c);
     return res;
 }
+
+struct Post {
+    int id;
+    string content;
+};
+
+struct AVLNode {
+    Post data;
+    int height;
+    AVLNode* left;
+    AVLNode* right;
+};

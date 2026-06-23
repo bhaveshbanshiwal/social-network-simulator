@@ -96,3 +96,21 @@ struct User {
 };
 
 unordered_map<string, User*> graph;
+
+int main() {
+    string line;
+    int post_counter = 0;
+    while(getline(cin, line)) {
+        if(line.empty()) continue;
+        stringstream ss(line);
+        string cmd;
+        ss >> cmd;
+        if(cmd == "ADD_USER") {
+            string u; ss >> u;
+            u = toLower(u);
+            if(graph.find(u) == graph.end()) {
+                User* user = new User();
+                user->username = u;
+                graph[u] = user;
+            }
+        }

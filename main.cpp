@@ -88,3 +88,11 @@ public:
         return res;
     }
 };
+
+struct User {
+    string username;
+    AVLTree posts;
+    vector<string> friends;
+};
+
+unordered_map<string, User*> graph;

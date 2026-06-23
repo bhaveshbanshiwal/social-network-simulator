@@ -26,3 +26,65 @@ struct AVLNode {
     AVLNode* left;
     AVLNode* right;
 };
+
+class AVLTree {
+    AVLNode* root;
+    int height(AVLNode* n) { return n ? n->height : 0; }
+    int getBalance(AVLNode* n) { return n ? height(n->left) - height(n->right) : 0; }
+    AVLNode* rightRotate(AVLNode* y) {
+        AVLNode* x = y->left;
+        AVLNode* T2 = x->right;
+        x->right = y;
+        y->left = T2;
+        y->height = max(height(y->left), height(y->right)) + 1;
+        x->height = max(height(x->left), height(x->right)) + 1;
+        return x;
+    }
+    AVLNode* leftRotate(AVLNode* x) {
+        AVLNode* y = x->right;
+        AVLNode* T2 = y->left;
+        y->left = x;
+        x->right = T2;
+        x->height = max(height(x->left), height(x->right)) + 1;
+        y->height = max(height(y->left), height(y->right)) + 1;
+        return y;
+    }
+    AVLNode* insertNode(AVLNode* node, Post data) {
+        if(!node) return new AVLNode{data, 1, nullptr, nullptr};
+        if(data.id < node->data.id) node->left = insertNode(node->left, data);
+        else if(data.id > node->data.id) node->right = insertNode(node->right, data);
+        else return node;
+        node->height = 1 + max(height(node->left), height(node->right));
+        int balance = getBalance(node);
+        if(balance > 1 && data.id < node->left->data.id) return rightRotate(node);
+        if(balance < -1 && data.id > node->right->data.id) return leftRotate(node);
+        if(balance > 1 && data.id > node->left->data.id) {
+            node->left = leftRotate(node->left);
+            return rightRotate(node);
+        }
+        if(balance < -1 && data.id < node->right->data.id) {
+            node->right = rightRotate(node->right);
+            return leftRotate(node);
+        }
+        return node;
+    }
+    void getReverseInorder(AVLNode* node, vector<Post>& res, int& N) {
+        if(!node || N == 0) return;
+        getReverseInorder(node->right, res, N);
+        if(N > 0 || N == -1) {
+            res.push_back(node->data);
+            if(N > 0) N--;
+        }
+        if(N == 0) return;
+        getReverseInorder(node->left, res, N);
+    }
+public:
+    AVLTree() : root(nullptr) {}
+    void insert(Post data) { root = insertNode(root, data); }
+    vector<Post> getRecent(int N) {
+        vector<Post> res;
+        int count = N;
+        getReverseInorder(root, res, count);
+        return res;
+    }
+};

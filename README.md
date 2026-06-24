@@ -1,0 +1,1 @@
+# Assignment 2\nRun `./compile.sh` and `./socialnet`\n

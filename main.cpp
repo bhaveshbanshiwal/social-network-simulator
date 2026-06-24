@@ -184,3 +184,27 @@ int main() {
                 cout << "-1\n";
             }
         }
+        else if(cmd == "ADD_POST") {
+            string u; ss >> u; u = toLower(u);
+            string content;
+            getline(ss, content);
+            int first_quote = content.find('"');
+            int last_quote = content.rfind('"');
+            if(first_quote != string::npos && last_quote != string::npos && first_quote != last_quote) {
+                content = content.substr(first_quote + 1, last_quote - first_quote - 1);
+            }
+            content = toLower(content);
+            if(graph.count(u)) {
+                graph[u]->posts.insert({post_counter++, content});
+            }
+        } else if(cmd == "OUTPUT_POSTS") {
+            string u; int n; ss >> u >> n;
+            u = toLower(u);
+            if(graph.count(u)) {
+                vector<Post> recent = graph[u]->posts.getRecent(n);
+                for(Post p : recent) cout << p.content << "\n";
+            }
+        }
+    }
+    return 0;
+}

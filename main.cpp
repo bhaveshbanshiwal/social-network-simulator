@@ -131,3 +131,28 @@ int main() {
                 for(string x : f) cout << x << "\n";
             }
         }
+        else if(cmd == "SUGGEST_FRIENDS") {
+            string u; int n; ss >> u >> n;
+            u = toLower(u);
+            if(graph.count(u) && n > 0) {
+                unordered_map<string, int> mutual;
+                unordered_set<string> is_friend;
+                for(string f : graph[u]->friends) is_friend.insert(f);
+                is_friend.insert(u);
+                for(string f : graph[u]->friends) {
+                    for(string fof : graph[f]->friends) {
+                        if(is_friend.find(fof) == is_friend.end()) {
+                            mutual[fof]++;
+                        }
+                    }
+                }
+                vector<pair<int, string>> candidates;
+                for(auto it : mutual) candidates.push_back({it.second, it.first});
+                sort(candidates.begin(), candidates.end(), [](pair<int, string>& a, pair<int, string>& b) {
+                    if(a.first != b.first) return a.first > b.first;
+                    return a.second < b.second;
+                });
+                int limit = min((int)candidates.size(), n);
+                for(int i=0; i<limit; i++) cout << candidates[i].second << "\n";
+            }
+        }

@@ -156,3 +156,31 @@ int main() {
                 for(int i=0; i<limit; i++) cout << candidates[i].second << "\n";
             }
         }
+        else if(cmd == "DEGREES_OF_SEPARATION") {
+            string u1, u2; ss >> u1 >> u2;
+            u1 = toLower(u1); u2 = toLower(u2);
+            if(graph.count(u1) && graph.count(u2)) {
+                unordered_map<string, int> dist;
+                queue<string> q;
+                q.push(u1);
+                dist[u1] = 0;
+                bool found = false;
+                while(!q.empty()) {
+                    string curr = q.front(); q.pop();
+                    if(curr == u2) {
+                        cout << dist[curr] << "\n";
+                        found = true;
+                        break;
+                    }
+                    for(string nxt : graph[curr]->friends) {
+                        if(dist.find(nxt) == dist.end()) {
+                            dist[nxt] = dist[curr] + 1;
+                            q.push(nxt);
+                        }
+                    }
+                }
+                if(!found) cout << "-1\n";
+            } else {
+                cout << "-1\n";
+            }
+        }

@@ -114,3 +114,20 @@ int main() {
                 graph[u] = user;
             }
         }
+        else if(cmd == "ADD_FRIEND") {
+            string u1, u2; ss >> u1 >> u2;
+            u1 = toLower(u1); u2 = toLower(u2);
+            if(graph.count(u1) && graph.count(u2)) {
+                if(find(graph[u1]->friends.begin(), graph[u1]->friends.end(), u2) == graph[u1]->friends.end()) {
+                    graph[u1]->friends.push_back(u2);
+                    graph[u2]->friends.push_back(u1);
+                }
+            }
+        } else if(cmd == "LIST_FRIENDS") {
+            string u; ss >> u; u = toLower(u);
+            if(graph.count(u)) {
+                vector<string> f = graph[u]->friends;
+                sort(f.begin(), f.end());
+                for(string x : f) cout << x << "\n";
+            }
+        }
